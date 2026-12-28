@@ -140,7 +140,7 @@ export default class ResultScreen {
    * @param {string} [params.image] Image data.
    */
   setContent(params = {}) {
-    params.name = Util.purifyHTML(params.name);
+    params.name = Util.toPlainText(params.name);
 
     this.ariaText = `${this.params.a11y.resultsTitle} ${params.name}`;
     this.resultPersonality = params.name;
@@ -148,7 +148,7 @@ export default class ResultScreen {
     this.image = params.image;
 
     if (params.description && this.params.displayDescription) {
-      this.ariaText = `${this.ariaText}. ${Util.purifyHTML(params.description)}`;
+      this.ariaText = `${this.ariaText}. ${Util.toPlainText(params.description)}`;
     }
 
     // Image as background

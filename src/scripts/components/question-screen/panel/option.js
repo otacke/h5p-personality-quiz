@@ -23,7 +23,7 @@ export default class Option {
       image: {},
     }, params);
 
-    this.params.text = Util.purifyHTML(this.params.text);
+    this.params.text = Util.toPlainText(this.params.text);
 
     this.callbacks = Util.extend({
       onClicked: () => {},

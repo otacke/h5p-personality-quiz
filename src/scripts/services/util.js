@@ -1,5 +1,3 @@
-import { decode } from 'he';
-
 /** Class for utility functions */
 export default class Util {
   /**
@@ -74,24 +72,6 @@ export default class Util {
   }
 
   /**
-   * HTML decode and strip HTML.
-   * @param {string|object} html html.
-   * @returns {string} html value.
-   */
-  static purifyHTML(html) {
-    if (typeof html !== 'string') {
-      return '';
-    }
-
-    let text = decode(html);
-    const div = document.createElement('div');
-    div.innerHTML = text;
-    text = div.textContent || div.innerText || '';
-
-    return text;
-  }
-
-  /**
    * Add mixins to a class, useful for splitting files.
    * @param {object} [master] Master class to add mixins to.
    * @param {object[]|object} [mixins] Mixins to be added to master.
@@ -121,5 +101,29 @@ export default class Util {
         masterPrototype[property] = mixinPrototype[property];
       });
     });
+  }
+
+  /**
+   * Decode HTML entities and strip HTML tags until none are left, so the result is safe as text and as HTML.
+   * @param {string} input Text, may contain HTML and HTML entities.
+   * @returns {string} Plain text.
+   */
+  static toPlainText(input) {
+    if (typeof input !== 'string') {
+      return '';
+    }
+
+    // Template content is inert, so no scripts or event handlers will run while parsing
+    const template = document.createElement('template');
+
+    let text = input;
+    let previousText;
+    do {
+      previousText = text;
+      template.innerHTML = previousText;
+      text = template.content.textContent;
+    } while (text !== previousText);
+
+    return text;
   }
 }
